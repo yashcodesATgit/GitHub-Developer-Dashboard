@@ -1,37 +1,20 @@
-import { useGithubUser } from "../hooks/useGithubUser";
-
-export const UserCard = ({
-  username,
-}) => {
-  const {
-    data: user,
-    isLoading,
-    isError,
-  } = useGithubUser(username);
-
-  if (!username) return null;
-
-  if (isLoading) {
-    return (
-      <div className="bg-zinc-900 rounded-3xl p-6">
-        Loading profile...
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div className="bg-red-500/20 rounded-3xl p-6">
-        Error loading profile
-      </div>
-    );
-  }
+export const UserCard = ({ user }) => {
+  if (!user) return null;
 
   return (
-    <div className="bg-gray-950 border border-zinc-900 rounded-3xl p-8 hover:scale-105
-transition-all
-duration-300">
-      <div className="flex items-center gap-6 ">
+    <div
+      className="
+        bg-gray-950
+        border
+        border-zinc-900
+        rounded-3xl
+        p-8
+        hover:scale-105
+        transition-all
+        duration-300
+      "
+    >
+      <div className="flex items-center gap-6">
 
         <img
           src={user.avatar_url}
@@ -47,6 +30,7 @@ duration-300">
         />
 
         <div>
+
           <h2 className="text-6xl font-bold">
             {user.name}
           </h2>
@@ -61,29 +45,34 @@ duration-300">
 
           <div className="mt-4 flex flex-wrap gap-4 text-lg text-zinc-400">
 
-  {user.location && (
-    <p>
-      📍 {user.location}
-    </p>
-  )}
+            {user.location && (
+              <p>
+                📍 {user.location}
+              </p>
+            )}
 
-  <a
-    href={user.html_url}
-    target="_blank"
-    rel="noreferrer"
-    className="text-sky-600 hover:underline text-2xl"
-  >
-    🔗 GitHub Profile
-  </a>
+            <a
+              href={user.html_url}
+              target="_blank"
+              rel="noreferrer"
+              className="
+                text-sky-600
+                hover:underline
+                text-2xl
+              "
+            >
+              🔗 GitHub Profile
+            </a>
 
-  <p className="text-2xl ml-5">
-    📅 Joined{" "}
-    {new Date(
-      user.created_at
-    ).getFullYear()}
-  </p>
+            <p className="text-2xl ml-5">
+              📅 Joined{" "}
+              {new Date(
+                user.created_at
+              ).getFullYear()}
+            </p>
 
-</div>
+          </div>
+
         </div>
       </div>
 

@@ -4,20 +4,34 @@ import { persist } from "zustand/middleware";
 const useSearchStore = create(
   persist(
     (set) => ({
-      history: [],
+      searches: [],
 
       addSearch: (username) =>
-        set((state) => ({
-          history: [
-            username,
-            ...state.history.filter(
-              (item) => item !== username
-            ),
-          ].slice(0, 5),
-        })),
+        set((state) => {
+          const trimmed =
+            username.trim();
+
+          if (!trimmed)
+            return state;
+
+          return {
+            searches: [
+              trimmed,
+              ...state.searches.filter(
+                (item) =>
+                  item !== trimmed
+              ),
+            ].slice(0, 5),
+          };
+        }),
+
+      clearHistory: () =>
+        set({
+          searches: [],
+        }),
     }),
     {
-      name: "search-history",
+      name: "github-search-history",
     }
   )
 );

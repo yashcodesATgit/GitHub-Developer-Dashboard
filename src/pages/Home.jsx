@@ -10,11 +10,15 @@ import LanguageChart from "../components/LanguageChart";
 import SearchHistory from "../components/SearchHistory";
 
 import useSearchStore from "../store/searchStore";
+import { useGithubUser } from "../hooks/useGithubUser";
 
 
 export function Home() {
   const [input, setInput] = useState("");
   const [username, setUsername] = useState("");
+
+  const { data: user } =
+  useGithubUser(username);
 
   const addSearch = useSearchStore(
   (state) => state.addSearch
@@ -79,33 +83,35 @@ const [showAllRepos, setShowAllRepos] =
     
   "
 />
-
-            <input
-              type="text"
-              placeholder="Search GitHub Username... (eg; vercel)"
-              value={input}
-              onChange={(e) =>
-                setInput(e.target.value)
-              }
-              onKeyDown={(e) => {
-  if (e.key === "Enter") {
+<input
+  type="text"
+  placeholder="Search GitHub Username... (eg; vercel)"
+  value={input}
+  onChange={(e) =>
+    setInput(e.target.value)
+  }
+  onKeyDown={(e) => {
+  if (
+    e.key === "Enter" &&
+    input.trim()
+  ) {
     setUsername(input);
-    addSearch(input);
+    addSearch(input.trim());
   }
 }}
-              className="
-                w-full
-                bg-gray-950
-                border
-                border-zinc-800
-                rounded-xl
-                px-10 py-8
-                outline-none
-                focus:border-sky-600
-                transition-all
-                text-3xl
-              "
-            />
+  className="
+    w-full
+    bg-gray-950
+    border
+    border-zinc-800
+    rounded-xl
+    px-10 py-8
+    outline-none
+    focus:border-sky-600
+    transition-all
+    text-3xl
+  "
+/>
 
           </div>
 
@@ -128,7 +134,13 @@ const [showAllRepos, setShowAllRepos] =
             Search
           </button>
 
-        </div>
+        </div>  
+
+        <div className="flex justify-cennter items-center text-xl"> 
+       <SearchHistory
+  setUsername={setUsername}
+/>
+          </div>
 
         {/* Empty State */}
         {!username && (
@@ -186,19 +198,18 @@ const [showAllRepos, setShowAllRepos] =
         )}
 
         {/* Hero Section */}
-        {username && repos && (
-          <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 mb-8">
+        {username && repos && user && (
+  <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 mb-8">
 
-            <UserCard
-              username={username}
-            />
+    <UserCard user={user} />
 
-            <DeveloperScore
-              repos={repos}
-            />
+    <DeveloperScore
+      repos={repos}
+      user={user}
+    />
 
-          </div>
-        )}
+  </div>
+)}
 
         {/* Stats */}
         {repos && (

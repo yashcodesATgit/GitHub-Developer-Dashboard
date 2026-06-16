@@ -3,10 +3,12 @@ import useSearchStore from "../store/searchStore";
 function SearchHistory({
   setUsername,
 }) {
-  const { history } =
-    useSearchStore();
+  const searches =
+    useSearchStore(
+      (state) => state.searches
+    ) || [];
 
-  if (history.length === 0)
+  if (searches.length === 0)
     return null;
 
   return (
@@ -23,11 +25,11 @@ function SearchHistory({
 
       <div className="flex gap-3 flex-wrap">
 
-        {history.map((item) => (
+        {searches.map((item) => (
           <button
             key={item}
             onClick={() =>
-              setUsername(item)
+              setUsername?.(item)
             }
             className="
               px-4
@@ -42,6 +44,7 @@ function SearchHistory({
         ))}
 
       </div>
+
     </div>
   );
 }
