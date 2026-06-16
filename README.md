@@ -1,16 +1,116 @@
-# React + Vite
+# 🚀 GitHub Developer Dashboard   [https://githubdevdash.netlify.app/]
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and responsive GitHub analytics dashboard that provides real-time insights into any GitHub profile. Built with React, TanStack Query, Zustand, Tailwind CSS, and Material UI, this project showcases modern frontend development practices, state management, API integration, caching, and data visualization.
 
-Currently, two official plugins are available:
+![GitHub Dashboard Preview](./public/preview.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+### 👤 Profile Analytics
+- GitHub user profile information
+- Avatar, bio, location, company, blog
+- Followers and following statistics
+- Public repository count
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 📊 Developer Insights
+- Custom Developer Score calculation
+- Skill level categorization
+- Account age tracking
+- Performance metrics overview
 
-## Expanding the ESLint configuration
+### 📁 Repository Analytics
+- Repository listing with details
+- Star count and fork count
+- Programming language information
+- Last updated timestamps
+- Top repositories highlight
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 📈 Language Statistics
+- Language distribution analysis
+- Interactive charts and progress bars
+- Repository language breakdown
+
+### ⚡ Performance Optimizations
+- TanStack Query caching
+- Background refetching
+- Lazy loaded components
+- Optimized re-renders
+- Skeleton loading states
+
+### 🎨 Modern UI/UX
+- Dark mode dashboard
+- Responsive design
+- Smooth Framer Motion animations
+- Glassmorphism-inspired cards
+- Professional SaaS dashboard aesthetic
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React 18+
+- Vite
+
+### Styling
+- Tailwind CSS
+- Material UI
+- Framer Motion
+
+### State Management
+- Zustand
+
+### Data Fetching
+- TanStack Query
+- Axios
+
+### Testing
+- Vitest
+- React Testing Library
+
+### API
+- GitHub REST API
+
+---
+
+## 📂 Project Structure
+
+```bash
+src/
+│
+├── api/
+│   └── githubApi.js
+│
+├── components/
+│   ├── SearchBar.jsx
+│   ├── UserCard.jsx
+│   ├── StatsCards.jsx
+│   ├── RepoList.jsx
+│   ├── RepoCard.jsx
+│   ├── DeveloperScore.jsx
+│   ├── LanguageChart.jsx
+│   ├── ActivitySummary.jsx
+│   ├── LoadingSkeleton.jsx
+│   └── ErrorState.jsx
+│
+├── hooks/
+│   ├── useGithubUser.js
+│   └── useGithubRepos.js
+│
+├── store/
+│   └── githubStore.js
+│
+├── utils/
+│   ├── calculateScore.js
+│   ├── languageStats.js
+│   └── dateUtils.js
+│
+├── pages/
+│   └── Home.jsx
+│
+├── layouts/
+│   └── DashboardLayout.jsx
+│
+├── App.jsx
+├── main.jsx
+└── index.css
